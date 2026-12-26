@@ -108,7 +108,8 @@ Deny settings have documented gaps as well: deny assignments are not
 supported at management group scope (a management group stack can use them
 only when it deploys to a subscription), a stack at resource group scope does not
 stop deletion of that resource group, and unmanaged child resources are not
-covered by default. Those cases stay with Policy, RBAC and locks.
+covered by default. Those cases stay with Policy, RBAC and, below
+management group scope, locks.
 
 ### Consequences
 
