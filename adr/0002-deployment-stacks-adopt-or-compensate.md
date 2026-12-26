@@ -50,7 +50,10 @@ made.
 use Stacks natively: Option A**, with deny settings introduced gradually
 (start with denyDelete, widen to denyWriteAndDelete per scope as the team's
 break-glass procedure matures). Adopting the toolchain's native primitive
-costs less than maintaining a divergence from it.
+costs less than maintaining a divergence from it. Where the deployment scripts
+can be changed, start with `detachAll` and enable deletion per scope only after
+the stack what-if is part of the approval. The accelerator hard-codes both
+values for all scopes, so this is a maintained change.
 
 A caveat that strengthens the gradual approach rather than weakening it:
 adopting Stacks is not the same as getting the drift guarantee for free.
@@ -123,8 +126,9 @@ covered by default. Those cases stay with Policy, RBAC and locks.
 
 ### Option A: Adopt Stacks now
 
-* Good, because deny settings are a hard guarantee, not a detection loop:
-  out-of-band writes fail instead of being reported the next morning.
+* Good, because within their documented limits deny settings prevent rather
+  than detect: out-of-band writes fail instead of being reported the next
+  morning.
 * Good, because actionOnUnmanage closes the orphan gap that classic
   deployments simply do not address.
 * Good, because it matches where the toolchain is going; AVM PLZ consuming
